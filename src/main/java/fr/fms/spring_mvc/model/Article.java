@@ -11,6 +11,6 @@ import lombok.Data;
 public class Article {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    private String description;
+    private String name;
     private double price;
 }
