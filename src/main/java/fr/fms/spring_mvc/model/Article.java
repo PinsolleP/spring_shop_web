@@ -13,4 +13,13 @@ public class Article {
     private long id;
     private String name;
     private double price;
+
+    public Article() {
+    }
+
+    public Article(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+
 }
