@@ -18,7 +18,8 @@
                         <input id="keyword"
                                type="text"
                                name="keyword"
-                               class="form-control">
+                               class="form-control"
+                               th:value="${keyword}">
                         <button type="submit" class="btn btn-primary">
                             Rechercher
                         </button>
@@ -49,7 +50,7 @@
                     th:classappend="${i == listArticle.number} ? 'active' : ''">
 
                     <a class="page-link"
-                       th:href="@{/home(page=${i})}"
+                       th:href="@{/home(page=${i}, keyword=${keyword})}"
                        th:text="${i + 1}">
                     </a>
                 </li>
