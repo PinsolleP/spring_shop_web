@@ -1,6 +1,8 @@
 package fr.fms.spring_mvc.dao;
 
 import fr.fms.spring_mvc.model.Article;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -61,4 +63,5 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     @Query("select A from Article A where A.name like %:name% and A.price > :price")
     public List<Article> searchArticles(@Param("name") String name, @Param("price") double price);
 
+    public Page<Article> findByNameContains(String keyword, PageRequest of);
 }
