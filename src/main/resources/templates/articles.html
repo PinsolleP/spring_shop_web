@@ -38,6 +38,12 @@
                         <td th:text="${article.id}"></td>
                         <td th:text="${article.name}"></td>
                         <td th:text="${article.price}"></td>
+                        <td><form th:action="@{/delete}" method="post">
+                            <input type="hidden" name="id" th:value="${article.id}">
+                            <input type="hidden" name="page" th:value="${listArticle.number}">
+                            <input type="hidden" name="keyword" th:value="${keyword}">
+                            <button type="submit" class="btn btn-danger"> Supprimer </button>
+                        </form></td>
                     </tr>
                     </tbody>
                 </table>
