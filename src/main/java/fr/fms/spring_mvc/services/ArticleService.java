@@ -29,4 +29,8 @@ public class ArticleService {
     public Page<Article> searchArticles(String keyword, int page, int size){
         return articleRepository.findByNameContains(keyword, PageRequest.of(page, size));
     }
+
+    public void deleteArticle(Long id) {
+        articleRepository.deleteById(id);
+    }
 }
