@@ -1,0 +1,35 @@
+<!Doctype html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>L'ESCROC</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <nav class="navbar bg-body-tertiary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/home}">
+                L'ESCROC
+            </a>
+            <div class="navbar-nav flex-row gap-3">
+                <a class="navbar-brand" th:href="@{/home}">
+                    Accueil
+                </a>
+                <a class="nav-link" th:href="@{/article}">
+                    Ajouter un article
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="container mt-4"
+          layout:fragment="content">
+    </main>
+    <footer class="container mt-4 text-secondary">
+        L'ESCROC - FMS Academy
+    </footer>
+</body>
+</html>
