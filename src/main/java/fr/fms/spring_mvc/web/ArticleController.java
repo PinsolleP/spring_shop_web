@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -44,6 +45,18 @@ public class ArticleController {
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
 
+        return "redirect:/home";
+    }
+
+    @GetMapping("/article")
+    public String article(Model model){
+        model.addAttribute("article", new Article());
+        return "article";
+    }
+
+    @PostMapping("/save")
+    public String saveArticle(@ModelAttribute("article") Article article){
+        articleService.saveArticle(article);
         return "redirect:/home";
     }
 }
