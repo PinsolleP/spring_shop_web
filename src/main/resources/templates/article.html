@@ -12,13 +12,15 @@
             <label for="name" class="form-label">
                 Nom
             </label>
-            <input type="text" class="form-control" th:field="*{name}">
+            <input type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{name}"></div>
         </div>
         <div class="mb-3">
             <label for="price" class="form-label">
                 Prix
             </label>
-            <input type="text" class="form-control" th:field="*{price}">
+            <input type="text" class="form-control" th:field="*{price}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{price}"></div>
         </div>
         <button type="submit" class="btn btn-primary">
             Enregistrer
