@@ -64,4 +64,13 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     public List<Article> searchArticles(@Param("name") String name, @Param("price") double price);
 
     public Page<Article> findByNameContains(String keyword, PageRequest of);
+
+    /**
+     * Finds articles belonging to the specified category.
+     *
+     * @param categoryId the category identifier
+     * @param pageRequest the pagination configuration
+     * @return a page of articles belonging to the category
+     */
+    Page<Article> findByCategoryId(long categoryId, PageRequest pageRequest);
 }
