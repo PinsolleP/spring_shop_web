@@ -11,7 +11,7 @@ import java.util.List;
 @Data
 public class Category {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     @NotBlank(message="Le nom est obligatoire")
     private String name;
     @OneToMany(mappedBy = "category")
