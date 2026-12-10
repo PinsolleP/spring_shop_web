@@ -11,6 +11,17 @@
                 Liste des articles
             </div>
             <div class="card-body">
+                <div class="mb-3">
+                    <h5>Catégories</h5>
+                    <a th:each="category : ${categories}"
+                       th:href="@{/category(id=${category.id})}"
+                       th:text="${category.name}"
+                       class="btn btn-outline-primary me-2 mb-2">
+                    </a>
+                    <a th:href="@{/home}" class="btn btn-outline-secondary mb-2">
+                        Toutes les catégories
+                    </a>
+                </div>
                 <form th:action="@{/home}" method="get">
                     <div class="input-group mb-3">
                         <input id="keyword"
