@@ -58,6 +58,12 @@
                                class="btn btn-warning">
                                 Edit
                             </a>
+                            <form th:action="@{/add-to-cart}" method="post">
+                                <input type="hidden" name="id" th:value="${article.id}">
+                                <button type="submit" class="btn btn-success">
+                                    Ajouter au panier
+                                </button>
+                            </form>
                         </td>
                     </tr>
                     </tbody>
