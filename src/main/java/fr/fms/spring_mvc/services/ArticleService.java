@@ -37,4 +37,11 @@ public class ArticleService {
     public Article saveArticle(Article article) {
         return articleRepository.save(article);
     }
+
+    public Page<Article> getArticlesByCategory(long categoryId, int page, int size) {
+        return articleRepository.findByCategoryId(
+                categoryId,
+                PageRequest.of(page, size, Sort.by("id"))
+        );
+    }
 }
