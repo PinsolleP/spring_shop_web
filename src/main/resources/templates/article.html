@@ -8,6 +8,7 @@
     <form th:action="@{/save}"
           th:object="${article}"
           method="post">
+        <input type="hidden" th:field="*{id}">
         <div class="mb-3">
             <label for="name" class="form-label">
                 Nom
@@ -21,6 +22,18 @@
             </label>
             <input type="text" class="form-control" th:field="*{price}" th:errorclass="is-invalid">
             <div class="invalid-feedback" th:errors="*{price}"></div>
+        </div>
+        <div class="mb-3">
+            <label for="category" class="form-label">
+                Catégorie
+            </label>
+            <select id="category" class="form-select" th:field="*{category.id}">
+                <option value="">Choisir une catégorie</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}">
+                </option>
+            </select>
         </div>
         <button type="submit" class="btn btn-primary">
             Enregistrer
