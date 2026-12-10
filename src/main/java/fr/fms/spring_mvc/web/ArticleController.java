@@ -15,8 +15,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import fr.fms.spring_mvc.dao.CategoryRepository;
 import fr.fms.spring_mvc.services.CartService;
 import jakarta.servlet.http.HttpSession;
+import fr.fms.spring_mvc.model.User;
+import fr.fms.spring_mvc.model.Role;
 
-import java.util.List;
 import java.util.Map;
 
 @Controller
@@ -49,7 +50,12 @@ public class ArticleController {
     public String deleteArticle(@RequestParam("id") Long id,
                                 @RequestParam(name="page", defaultValue = "0")int page,
                                 @RequestParam(name="keyword",defaultValue = "")String keyword,
-                                RedirectAttributes redirectAttributes){
+                                RedirectAttributes redirectAttributes,
+                                HttpSession session){
+
+        if (!isAdmin(session)) {
+            return "redirect:/login";
+        }
 
         articleService.deleteArticle(id);
 
@@ -60,18 +66,30 @@ public class ArticleController {
     }
 
     @GetMapping("/article")
-    public String article(Model model){
+    public String article(Model model, HttpSession session){
+
+        if (!isAdmin(session)) {
+            return "redirect:/login";
+        }
+
         model.addAttribute("article", new Article());
         model.addAttribute("categories", categoryRepository.findAll());
+
         return "article";
     }
 
     @PostMapping("/save")
-    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult, Model model){
+    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult, Model model, HttpSession session){
+
+        if (!isAdmin(session)) {
+            return "redirect:/login";
+        }
+
         if(bindingResult.hasErrors()){
             model.addAttribute("categories", categoryRepository.findAll());
             return "article";
         }
+
         articleService.saveArticle(article);
         return "redirect:/home";
     }
@@ -91,10 +109,16 @@ public class ArticleController {
     }
 
     @GetMapping("/edit")
-    public String editArticle(Model model, @RequestParam("id") Long id) {
+    public String editArticle(Model model, @RequestParam("id") Long id, HttpSession session) {
+
+        if (!isAdmin(session)) {
+            return "redirect:/login";
+        }
+
         Article article = articleService.getArticle(id);
         model.addAttribute("article", article);
         model.addAttribute("categories", categoryRepository.findAll());
+
         return "article";
     }
 
@@ -134,5 +158,10 @@ public class ArticleController {
         cartService.clearCart(session);
 
         return "redirect:/home";
+    }
+
+    private boolean isAdmin(HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        return user != null && user.getRole() == Role.ADMIN;
     }
 }
