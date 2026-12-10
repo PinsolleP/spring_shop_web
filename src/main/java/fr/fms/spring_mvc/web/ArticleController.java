@@ -127,4 +127,12 @@ public class ArticleController {
 
         return "redirect:/cart";
     }
+
+    @PostMapping("/clear-cart")
+    public String clearCart(HttpSession session) {
+
+        cartService.clearCart(session);
+
+        return "redirect:/home";
+    }
 }
