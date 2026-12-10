@@ -44,4 +44,8 @@ public class ArticleService {
                 PageRequest.of(page, size, Sort.by("id"))
         );
     }
+
+    public Article getArticle(Long id) {
+        return articleRepository.findById(id).orElse(null);
+    }
 }
