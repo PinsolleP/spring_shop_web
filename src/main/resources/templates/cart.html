@@ -9,6 +9,12 @@
     <div class="container mt-4">
         <h2>Mon panier</h2>
 
+        <div th:if="${success}" class="alert alert-success"
+             th:text="${success}"></div>
+
+        <div th:if="${error}" class="alert alert-danger"
+             th:text="${error}"></div>
+
         <table class="table table-striped">
             <thead>
             <tr>
@@ -45,6 +51,13 @@
         <form th:action="@{/clear-cart}" method="post" class="text-end mt-3">
             <button type="submit" class="btn btn-warning">
                 Vider le panier
+            </button>
+        </form>
+
+        <form th:action="@{/checkout}" method="post" class="text-end mt-3"
+              th:if="${session.user != null and !#lists.isEmpty(articles)}">
+            <button type="submit" class="btn btn-success">
+                Valider ma commande
             </button>
         </form>
 
