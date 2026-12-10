@@ -57,12 +57,14 @@ public class ArticleController {
     @GetMapping("/article")
     public String article(Model model){
         model.addAttribute("article", new Article());
+        model.addAttribute("categories", categoryRepository.findAll());
         return "article";
     }
 
     @PostMapping("/save")
-    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult){
+    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult, Model model){
         if(bindingResult.hasErrors()){
+            model.addAttribute("categories", categoryRepository.findAll());
             return "article";
         }
         articleService.saveArticle(article);
@@ -81,5 +83,13 @@ public class ArticleController {
         model.addAttribute("selectedCategory", categoryId);
 
         return "articles";
+    }
+
+    @GetMapping("/edit")
+    public String editArticle(Model model, @RequestParam("id") Long id) {
+        Article article = articleService.getArticle(id);
+        model.addAttribute("article", article);
+        model.addAttribute("categories", categoryRepository.findAll());
+        return "article";
     }
 }
