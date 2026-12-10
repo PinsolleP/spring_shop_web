@@ -13,18 +13,23 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import fr.fms.spring_mvc.dao.CategoryRepository;
+import fr.fms.spring_mvc.services.CartService;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class ArticleController {
 
     private final ArticleService articleService;
     private final CategoryRepository categoryRepository;
+    private final CartService cartService;
 
-    public ArticleController(ArticleService articleService, CategoryRepository categoryRepository){
+    public ArticleController(ArticleService articleService, CategoryRepository categoryRepository, CartService cartService){
         this.articleService = articleService;
         this.categoryRepository = categoryRepository;
+        this.cartService = cartService;
     }
 
     @GetMapping("/home")
@@ -91,5 +96,26 @@ public class ArticleController {
         model.addAttribute("article", article);
         model.addAttribute("categories", categoryRepository.findAll());
         return "article";
+    }
+
+    @PostMapping("/add-to-cart")
+    public String addToCart(@RequestParam("id") Long articleId,
+                            HttpSession session) {
+
+        cartService.addArticle(session, articleId);
+
+        return "redirect:/home";
+    }
+
+    @GetMapping("/cart")
+    public String cart(Model model, HttpSession session) {
+
+        Map<Long, Integer> cart = cartService.getCart(session);
+
+        model.addAttribute("cart", cart);
+        model.addAttribute("articles", cartService.getCartArticles(session));
+        model.addAttribute("total", cartService.getCartTotal(session));
+
+        return "cart";
     }
 }
