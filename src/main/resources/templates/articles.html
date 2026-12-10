@@ -48,16 +48,26 @@
                         <td th:text="${article.id}"></td>
                         <td th:text="${article.name}"></td>
                         <td th:text="${article.price}"></td>
-                        <td><form th:action="@{/delete}" method="post">
-                            <input type="hidden" name="id" th:value="${article.id}">
-                            <input type="hidden" name="page" th:value="${listArticle.number}">
-                            <input type="hidden" name="keyword" th:value="${keyword}">
-                            <button type="submit" class="btn btn-danger"> Supprimer </button>
-                            </form>
-                            <a th:href="@{/edit(id=${article.id})}"
-                               class="btn btn-warning">
-                                Edit
-                            </a>
+                        <td>
+                            <!-- Actions réservées à l'ADMIN -->
+                            <div th:if="${session.user != null and session.user.role.name() == 'ADMIN'}">
+
+                                <form th:action="@{/delete}" method="post">
+                                    <input type="hidden" name="id" th:value="${article.id}">
+                                    <input type="hidden" name="page" th:value="${listArticle.number}">
+                                    <input type="hidden" name="keyword" th:value="${keyword}">
+                                    <button type="submit" class="btn btn-danger">
+                                        Supprimer
+                                    </button>
+                                </form>
+
+                                <a th:href="@{/edit(id=${article.id})}"
+                                   class="btn btn-warning">
+                                    Modifier
+                                </a>
+                            </div>
+
+                            <!-- Action accessible à tous -->
                             <form th:action="@{/add-to-cart}" method="post">
                                 <input type="hidden" name="id" th:value="${article.id}">
                                 <button type="submit" class="btn btn-success">
