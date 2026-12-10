@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import fr.fms.spring_mvc.dao.CategoryRepository;
 
 import java.util.List;
 
@@ -19,9 +20,11 @@ import java.util.List;
 public class ArticleController {
 
     private final ArticleService articleService;
+    private final CategoryRepository categoryRepository;
 
-    public ArticleController(ArticleService articleService){
+    public ArticleController(ArticleService articleService, CategoryRepository categoryRepository){
         this.articleService = articleService;
+        this.categoryRepository = categoryRepository;
     }
 
     @GetMapping("/home")
@@ -32,6 +35,7 @@ public class ArticleController {
 
         model.addAttribute("listArticle", articles);
         model.addAttribute("keyword", keyword);
+        model.addAttribute("categories", categoryRepository.findAll());
 
         return "articles";
     }
@@ -63,5 +67,19 @@ public class ArticleController {
         }
         articleService.saveArticle(article);
         return "redirect:/home";
+    }
+
+    @GetMapping("/category")
+    public String articlesByCategory(Model model,
+                                     @RequestParam("id") long categoryId,
+                                     @RequestParam(name = "page", defaultValue = "0") int page) {
+
+        Page<Article> articles = articleService.getArticlesByCategory(categoryId, page, 5);
+
+        model.addAttribute("listArticle", articles);
+        model.addAttribute("categories", categoryRepository.findAll());
+        model.addAttribute("selectedCategory", categoryId);
+
+        return "articles";
     }
 }
