@@ -40,6 +40,7 @@
                         <th>ID</th>
                         <th>Nom</th>
                         <th>Prix</th>
+                        <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -52,7 +53,12 @@
                             <input type="hidden" name="page" th:value="${listArticle.number}">
                             <input type="hidden" name="keyword" th:value="${keyword}">
                             <button type="submit" class="btn btn-danger"> Supprimer </button>
-                        </form></td>
+                            </form>
+                            <a th:href="@{/edit(id=${article.id})}"
+                               class="btn btn-warning">
+                                Edit
+                            </a>
+                        </td>
                     </tr>
                     </tbody>
                 </table>
