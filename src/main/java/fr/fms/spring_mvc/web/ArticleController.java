@@ -118,4 +118,13 @@ public class ArticleController {
 
         return "cart";
     }
+
+    @PostMapping("/remove-from-cart")
+    public String removeFromCart(@RequestParam("id") Long articleId,
+                                 HttpSession session) {
+
+        cartService.removeArticle(session, articleId);
+
+        return "redirect:/cart";
+    }
 }
