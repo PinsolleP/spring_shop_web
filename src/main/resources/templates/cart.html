@@ -16,6 +16,7 @@
                 <th>Nom</th>
                 <th>Prix</th>
                 <th>Quantité</th>
+                <th>Actions</th>
             </tr>
             </thead>
 
@@ -25,6 +26,14 @@
                 <td th:text="${item.article.name}"></td>
                 <td th:text="${item.article.price}"></td>
                 <td th:text="${item.quantity}"></td>
+                <td>
+                    <form th:action="@{/remove-from-cart}" method="post">
+                        <input type="hidden" name="id" th:value="${item.article.id}">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Retirer
+                        </button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>
