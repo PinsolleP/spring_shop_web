@@ -19,12 +19,37 @@
                 <a class="navbar-brand" th:href="@{/home}">
                     Accueil
                 </a>
-                <a class="nav-link" th:href="@{/article}">
+                <a class="nav-link"
+                   th:if="${session.user != null and session.user.role.name() == 'ADMIN'}"
+                   th:href="@{/article}">
                     Ajouter un article
+                </a>
+                <a class="nav-link"
+                   th:if="${session.user != null and session.user.role.name() == 'ADMIN'}"
+                   th:href="@{/categories}">
+                    Gestion des catégories
                 </a>
                 <a class="nav-link" th:href="@{/cart}">
                     Mon panier 🛒
                 </a>
+                <!-- Si aucun utilisateur n'est connecté -->
+                <li th:if="${session.user == null}">
+                    <a th:href="@{/login}">Connexion</a>
+                </li>
+                <li th:if="${session.user == null}">
+                    <a th:href="@{/register}">Inscription</a>
+                </li>
+
+                <!-- Si un utilisateur est connecté -->
+                <li th:if="${session.user != null}">
+    <span>
+        Bonjour <span th:text="${session.user.username}"></span>
+    </span>
+                </li>
+
+                <li th:if="${session.user != null}">
+                    <a th:href="@{/logout}">Déconnexion</a>
+                </li>
             </div>
         </div>
     </nav>
