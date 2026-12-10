@@ -42,6 +42,11 @@
                 Total : <span th:text="${total}"></span> €
             </h4>
         </div>
+        <form th:action="@{/clear-cart}" method="post" class="text-end mt-3">
+            <button type="submit" class="btn btn-warning">
+                Vider le panier
+            </button>
+        </form>
 
         <a th:href="@{/home}" class="btn btn-primary">
             Continuer mes achats
